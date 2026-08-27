@@ -1,0 +1,545 @@
+﻿@page
+
+<style>
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+
+        background:
+            radial-gradient(
+                circle at center,
+                #101d35 0%,
+                #090f1c 45%,
+                #04070d 100%
+            );
+
+        color: #c8d7ec;
+
+        font-family:
+            Georgia,
+            "Times New Roman",
+            serif;
+    }
+
+    .autoclicker-page {
+        min-height: 100vh;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        padding: 30px;
+    }
+
+    .autoclicker-panel {
+        width: 100%;
+        max-width: 520px;
+
+        padding: 45px 50px;
+
+        background:
+            linear-gradient(
+                145deg,
+                #0e1728,
+                #080d17
+            );
+
+        border: 1px solid #31527d;
+
+        box-shadow:
+            0 0 0 1px #0c1422,
+            0 20px 60px rgba(0, 0, 0, 0.8),
+            inset 0 0 35px rgba(0, 0, 0, 0.75);
+
+        border-radius: 4px;
+
+        text-align: center;
+
+        position: relative;
+    }
+
+
+    /*
+        Detalhes decorativos nos cantos
+    */
+
+    .autoclicker-panel::before,
+    .autoclicker-panel::after {
+        content: "✦";
+
+        position: absolute;
+
+        color: #4c79ad;
+
+        font-size: 20px;
+    }
+
+    .autoclicker-panel::before {
+        top: 14px;
+        left: 18px;
+    }
+
+    .autoclicker-panel::after {
+        bottom: 14px;
+        right: 18px;
+    }
+
+
+    /*
+        Título
+    */
+
+    .title {
+        margin: 0;
+
+        color: #8eb8ed;
+
+        font-size: 42px;
+
+        letter-spacing: 4px;
+
+        text-transform: uppercase;
+
+        text-shadow:
+            0 2px 4px #000,
+            0 0 15px rgba(74, 132, 204, 0.15);
+
+        font-weight: normal;
+    }
+
+    .subtitle {
+        margin-top: 8px;
+        margin-bottom: 35px;
+
+        color: #667d9c;
+
+        font-size: 14px;
+
+        letter-spacing: 2px;
+
+        text-transform: uppercase;
+    }
+
+
+    /*
+        Ornamento
+    */
+
+    .ornament {
+        display: flex;
+
+        align-items: center;
+
+        gap: 12px;
+
+        margin: 25px 0 35px;
+    }
+
+    .ornament-line {
+        flex: 1;
+
+        height: 1px;
+
+        background:
+            linear-gradient(
+                to right,
+                transparent,
+                #31527d,
+                transparent
+            );
+    }
+
+    .ornament-symbol {
+        color: #4d8bd6;
+
+        font-size: 18px;
+
+        text-shadow:
+            0 0 8px rgba(77, 139, 214, 0.4);
+    }
+
+
+    /*
+        Campo do intervalo
+    */
+
+    .field {
+        margin-bottom: 30px;
+
+        text-align: left;
+    }
+
+    .field label {
+        display: block;
+
+        margin-bottom: 10px;
+
+        color: #9eb4d1;
+
+        font-size: 15px;
+
+        letter-spacing: 1px;
+    }
+
+    .input-wrapper {
+        position: relative;
+    }
+
+    .input-wrapper input {
+        width: 100%;
+
+        padding: 14px 16px;
+
+        background: #050912;
+
+        border: 1px solid #294464;
+
+        border-radius: 3px;
+
+        color: #c9dcf3;
+
+        font-family:
+            Georgia,
+            "Times New Roman",
+            serif;
+
+        font-size: 18px;
+
+        text-align: center;
+
+        outline: none;
+
+        transition:
+            border-color 0.2s,
+            box-shadow 0.2s,
+            background 0.2s;
+    }
+
+    .input-wrapper input:focus {
+        border-color: #4d8bd6;
+
+        background: #07101d;
+
+        box-shadow:
+            0 0 12px rgba(77, 139, 214, 0.25);
+    }
+
+
+    /*
+        Setinhas do input number
+    */
+
+    .input-wrapper input::-webkit-inner-spin-button,
+    .input-wrapper input::-webkit-outer-spin-button {
+        opacity: 0.5;
+    }
+
+
+    /*
+        Botões
+    */
+
+    .buttons {
+        display: flex;
+
+        gap: 15px;
+
+        justify-content: center;
+
+        margin-top: 10px;
+    }
+
+    .btn {
+        flex: 1;
+
+        padding: 14px 20px;
+
+        border-radius: 3px;
+
+        font-family:
+            Georgia,
+            "Times New Roman",
+            serif;
+
+        font-size: 15px;
+
+        letter-spacing: 1px;
+
+        cursor: pointer;
+
+        transition:
+            background 0.2s,
+            border-color 0.2s,
+            transform 0.1s,
+            box-shadow 0.2s;
+    }
+
+    .btn:active {
+        transform: translateY(1px);
+    }
+
+
+    /*
+        Botão iniciar
+    */
+
+    .btn-start {
+        background: #12345a;
+
+        border: 1px solid #3974ad;
+
+        color: #d4e7ff;
+
+        box-shadow:
+            inset 0 0 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .btn-start:hover {
+        background: #194675;
+
+        border-color: #5b9be0;
+
+        box-shadow:
+            0 0 15px rgba(59, 126, 197, 0.3);
+    }
+
+
+    /*
+        Botão parar
+    */
+
+    .btn-stop {
+        background: #0d121b;
+
+        border: 1px solid #34465d;
+
+        color: #91a4ba;
+    }
+
+    .btn-stop:hover {
+        background: #131c29;
+
+        border-color: #4b6380;
+
+        color: #c1d0e0;
+    }
+
+
+    /*
+        Status
+    */
+
+    .status-box {
+        margin-top: 35px;
+
+        padding: 15px;
+
+        border-top: 1px solid #1f344d;
+        border-bottom: 1px solid #1f344d;
+
+        color: #71859e;
+
+        font-size: 14px;
+
+        letter-spacing: 1px;
+    }
+
+    #status {
+        margin-left: 6px;
+
+        color: #55708e;
+
+        font-weight: normal;
+
+        transition:
+            color 0.3s,
+            text-shadow 0.3s;
+    }
+
+    .status-running {
+        color: #6fa9e8 !important;
+
+        text-shadow:
+            0 0 8px rgba(82, 151, 225, 0.45);
+    }
+    .footer {
+        margin-top: 30px;
+
+        color: #35465b;
+
+        font-size: 11px;
+
+        letter-spacing: 2px;
+
+        text-transform: uppercase;
+    }
+
+</style>
+
+
+<link rel="icon" type="image/x-icon" href="../wwwroot/favicon.ico" />
+<div class="autoclicker-page">
+
+    <main class="autoclicker-panel">
+
+        <h1 class="title"> AutoClicker </h1>
+
+        <div class="subtitle">
+            Projeto Acadêmico Simples feito para testar requisições HTTP x Processos da máquina.
+        </div>
+
+
+        <div class="field">
+
+            <label for="interval">
+                Intervalo entre cliques
+            </label>
+
+            <div class="input-wrapper">
+
+                <input
+                    id="interval"
+                    type="number"
+                    value="500"
+                    min="1"
+                    max="60000" />
+
+            </div>
+
+        </div>
+
+
+        <div class="buttons">
+
+            <button
+                id="start"
+                class="btn btn-start">
+
+                ▶ &nbsp; Iniciar
+
+            </button>
+
+            <button
+                id="stop"
+                class="btn btn-stop">
+
+                ■ &nbsp; Parar
+
+            </button>
+
+        </div>
+
+
+        <div class="status-box">
+
+            Status:
+
+            <strong id="status">
+                Parado
+            </strong>
+
+        </div>
+
+
+        <div class="footer">
+            Feito para Linux em ambiente Wayland
+        </div>
+
+    </main>
+
+</div>
+
+
+<script>
+
+    const startButton =
+        document.getElementById("start");
+
+    const stopButton =
+        document.getElementById("stop");
+
+    const intervalInput =
+        document.getElementById("interval");
+
+    const status =
+        document.getElementById("status");
+
+
+    startButton.addEventListener(
+        "click",
+        async () => {
+
+            const intervalMs =
+                Number(intervalInput.value);
+
+            const response =
+                await fetch(
+                    "/api/autoclicker/start",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            intervalMs
+                        })
+                    }
+                );
+
+
+            if (response.ok) {
+
+                status.textContent =
+                    "Executando";
+
+                status.classList.add(
+                    "status-running"
+                );
+
+            }
+            else {
+
+                const message =
+                    await response.text();
+
+                alert(message);
+            }
+        }
+    );
+
+
+    stopButton.addEventListener(
+        "click",
+        async () => {
+
+            const response =
+                await fetch(
+                    "/api/autoclicker/stop",
+                    {
+                        method: "POST"
+                    }
+                );
+
+
+            if (response.ok) {
+
+                status.textContent =
+                    "Parado";
+
+                status.classList.remove(
+                    "status-running"
+                );
+
+            }
+        }
+    );
+
+</script>
